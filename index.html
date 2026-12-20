@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Кафе Platform06 — тематическое кафе в Магасе · ул. Заурбека Борова, 3</title>
+  <meta name="description" content="Platform06 — атмосферное тематическое кафе по мотивам «Платформы 9¾» в Магасе. Кирпичные своды, авторские напитки и блюда, дни рождения и встречи компаний. Ежедневно с 11:00. Бронь столиков и доставка: +7 (909) 934-00-06." />
+  <meta name="theme-color" content="#12100E" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='29' fill='%2312100E' stroke='%23D4AF37' stroke-width='5'/><text x='32' y='42' font-family='Georgia,serif' font-size='28' font-weight='700' fill='%23D4AF37' text-anchor='middle'>06</text></svg>" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --charcoal: #12100E;
+      --brick: #6B1D1D;
+      --gold: #D4AF37;
+      --parchment: #F4EFE6;
+    }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      background: var(--charcoal);
+      color: var(--parchment);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    .font-display { font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif; }
+    section[id], div[id] { scroll-margin-top: 88px; }
+    ::selection { background: rgba(212, 175, 55, .35); color: #F4EFE6; }
+
+    /* Glass header */
+    .glass {
+      background: rgba(18, 16, 14, .62);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      backdrop-filter: blur(18px) saturate(140%);
+      transition: background .3s ease;
+    }
+    #siteHeader.scrolled .glass { background: rgba(18, 16, 14, .86); }
+
+    .nav-link { position: relative; color: rgba(244, 239, 230, .78); transition: color .2s ease; padding: .25rem 0; }
+    .nav-link::after {
+      content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px;
+      background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .25s ease;
+    }
+    .nav-link:hover, .nav-link.is-active { color: var(--gold); }
+    .nav-link:hover::after, .nav-link.is-active::after { transform: scaleX(1); }
+
+    /* Buttons (display задаётся утилитами Tailwind, чтобы не конфликтовать с hidden) */
+    .btn { font-weight: 600; border-radius: 9999px; white-space: nowrap; transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease, color .2s ease, border-color .2s ease, filter .2s ease; cursor: pointer; }
+    .btn:active { transform: translateY(0) scale(.98); }
+    .btn-gold {
+      background: linear-gradient(135deg, #E8CB63 0%, #D4AF37 50%, #B8932B 100%);
+      color: var(--charcoal);
+      box-shadow: 0 10px 26px -10px rgba(212, 175, 55, .7);
+    }
+    .btn-gold:hover { transform: translateY(-1px); filter: brightness(1.06); box-shadow: 0 14px 30px -10px rgba(212, 175, 55, .85); }
+    .btn-outline {
+      border: 1px solid rgba(244, 239, 230, .35);
+      color: var(--parchment);
+      background: rgba(255, 255, 255, .04);
+      -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-1px); }
+    .btn-sm { padding: .6rem 1.15rem; font-size: .875rem; }
+    .btn-lg { padding: .95rem 1.7rem; font-size: 1rem; }
+
+    .eyebrow { font-size: .72rem; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+    .eyebrow::before { content: ''; display: inline-block; width: 2rem; height: 1px; background: var(--gold); vertical-align: middle; margin-right: .75rem; }
+    .eyebrow--brick { color: var(--brick); }
+    .eyebrow--brick::before { background: var(--brick); }
+
+    /* Hero */
+    .hero-overlay { background: linear-gradient(180deg, rgba(18,16,14,.80) 0%, rgba(18,16,14,.62) 45%, rgba(18,16,14,.92) 85%, #12100E 100%); }
+    .hero-glow { background: radial-gradient(60% 55% at 72% 42%, rgba(107,29,29,.5), transparent 70%); }
+    .sparkle {
+      position: absolute; width: 5px; height: 5px; border-radius: 50%; background: var(--gold);
+      box-shadow: 0 0 12px 3px rgba(212,175,55,.55); animation: twinkle 3.4s ease-in-out infinite; pointer-events: none;
+    }
+    @keyframes twinkle { 0%, 100% { opacity: .15; transform: scale(.6); } 50% { opacity: 1; transform: scale(1.25); } }
+
+    .sign {
+      position: relative; width: 320px; height: 320px; border-radius: 50%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .2rem;
+      background: radial-gradient(circle at 50% 35%, #3b1a1a 0%, #1b0f0f 55%, #12100E 100%);
+      border: 6px solid var(--gold);
+      box-shadow: 0 0 0 10px #12100E, 0 0 0 11px rgba(212,175,55,.45), 0 40px 90px -20px rgba(0,0,0,.85), inset 0 0 60px rgba(212,175,55,.12);
+      animation: float 7s ease-in-out infinite;
+    }
+    .sign-top { font-size: .8rem; letter-spacing: .45em; text-transform: uppercase; color: var(--gold); font-weight: 600; padding-left: .45em; }
+    .sign-num { font-size: 8.5rem; line-height: .9; font-weight: 700; color: var(--parchment); text-shadow: 0 6px 30px rgba(212,175,55,.35); }
+    .sign-bottom { font-size: .78rem; letter-spacing: .32em; text-transform: uppercase; color: rgba(244,239,230,.7); padding-left: .32em; }
+    .sign-ring { position: absolute; width: 430px; height: 430px; border-radius: 50%; border: 1px dashed rgba(212,175,55,.38); animation: spin 70s linear infinite; }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Brick texture for the atmosphere section */
+    .brick-pattern {
+      background-color: #161210;
+      background-image:
+        linear-gradient(335deg, #1c1613 23px, transparent 23px),
+        linear-gradient(155deg, #1c1613 23px, transparent 23px),
+        linear-gradient(335deg, #1c1613 23px, transparent 23px),
+        linear-gradient(155deg, #1c1613 23px, transparent 23px);
+      background-size: 58px 58px;
+      background-position: 0px 2px, 4px 35px, 29px 31px, 34px 6px;
+    }
+    .card-fade { background: linear-gradient(180deg, transparent 35%, #1A1613 100%); }
+    .events-overlay { background: linear-gradient(135deg, rgba(107,29,29,.9) 0%, rgba(78,19,19,.88) 55%, rgba(18,16,14,.95) 100%); }
+    .contacts-overlay { background: linear-gradient(180deg, rgba(18,16,14,.2) 0%, rgba(18,16,14,.9) 65%, #12100E 100%); }
+
+    /* Menu */
+    .tab-btn {
+      padding: .62rem 1.25rem; border-radius: 9999px; border: 1px solid rgba(18,16,14,.14);
+      font-size: .875rem; font-weight: 500; color: rgba(18,16,14,.75); background: #fff;
+      transition: all .2s ease; cursor: pointer; white-space: nowrap;
+    }
+    .tab-btn:hover { border-color: var(--gold); color: var(--charcoal); }
+    .tab-btn.is-active { background: var(--charcoal); color: var(--gold); border-color: var(--charcoal); box-shadow: 0 10px 22px -12px rgba(18,16,14,.7); }
+
+    .menu-card { transition: transform .3s ease, box-shadow .3s ease; }
+    .menu-card:hover { transform: translateY(-4px); box-shadow: 0 24px 50px -24px rgba(18,16,14,.45); }
+
+    .add-btn {
+      display: inline-flex; align-items: center; gap: .4rem; padding: .6rem 1.05rem; border-radius: 9999px;
+      background: var(--charcoal); color: var(--parchment); font-size: .875rem; font-weight: 600;
+      transition: background-color .2s ease, transform .15s ease; cursor: pointer; white-space: nowrap;
+    }
+    .add-btn:hover { background: var(--brick); }
+    .add-btn:active { transform: scale(.96); }
+    .add-btn .plus { font-size: 1.1rem; line-height: 1; color: var(--gold); }
+
+    .stepper { display: inline-flex; align-items: center; border-radius: 9999px; background: var(--charcoal); color: var(--parchment); padding: .22rem; }
+    .step-btn { width: 2.1rem; height: 2.1rem; display: grid; place-items: center; border-radius: 9999px; transition: background-color .2s ease, color .2s ease; cursor: pointer; }
+    .step-btn:hover { background: rgba(212,175,55,.2); color: var(--gold); }
+    .step-btn svg { width: 1rem; height: 1rem; }
+    .step-qty { min-width: 2rem; text-align: center; font-weight: 700; font-size: .95rem; }
+    .stepper--light { background: #fff; border: 1px solid rgba(18,16,14,.12); color: var(--charcoal); }
+    .stepper--light .step-btn:hover { background: rgba(18,16,14,.06); color: var(--brick); }
+
+    /* Modal & form */
+    .modal-backdrop { animation: fadeIn .25s ease; }
+    .modal-panel { animation: sheetUp .32s cubic-bezier(.2,.8,.2,1); }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes sheetUp { from { transform: translateY(40px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+    .type-btn {
+      display: flex; align-items: center; justify-content: center; gap: .5rem; padding: .7rem .75rem; border-radius: .9rem;
+      font-size: .875rem; font-weight: 600; color: rgba(18,16,14,.6); transition: all .2s ease; cursor: pointer;
+    }
+    .type-btn.is-active { background: var(--charcoal); color: var(--gold); box-shadow: 0 8px 18px -10px rgba(18,16,14,.7); }
+    .type-btn svg { width: 1.1rem; height: 1.1rem; }
+
+    .form-label { display: block; font-size: .72rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: rgba(18,16,14,.55); margin-bottom: .45rem; }
+    .form-input {
+      width: 100%; border-radius: .9rem; border: 1px solid rgba(18,16,14,.15); background: #fff; padding: .78rem 1rem;
+      font-size: .95rem; color: var(--charcoal); outline: none; transition: border-color .2s ease, box-shadow .2s ease; font-family: inherit;
+    }
+    .form-input::placeholder { color: rgba(18,16,14,.38); }
+    .form-input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(212,175,55,.25); }
+    .form-input.is-invalid { border-color: var(--brick); box-shadow: 0 0 0 3px rgba(107,29,29,.18); }
+
+    .icon-btn { width: 2.5rem; height: 2.5rem; display: grid; place-items: center; border-radius: 9999px; transition: background-color .2s ease, color .2s ease; cursor: pointer; }
+    .icon-btn:hover { background: rgba(18,16,14,.07); }
+    .icon-btn svg { width: 1.2rem; height: 1.2rem; }
+
+    /* Floating cart button */
+    /* Tailwind v4 использует свойство translate для -translate-x-1/2, поэтому анимируем только transform: scale */
+    .fab-pulse { animation: fabPulse .5s ease; }
+    @keyframes fabPulse { 0% { transform: scale(1); } 40% { transform: scale(1.08); } 100% { transform: scale(1); } }
+
+    /* Toast */
+    #toast { opacity: 0; transform: translate(-50%, 10px); transition: opacity .25s ease, transform .25s ease; }
+    #toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+
+<body class="bg-[#12100E] text-[#F4EFE6]">
+
+  <!-- Иконка WhatsApp (символ для повторного использования) -->
+  <svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+    <symbol id="icon-wa" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </symbol>
+  </svg>
+
+  <!-- ================= HEADER ================= -->
+  <header id="siteHeader" class="fixed inset-x-0 top-0 z-50">
+    <div class="glass border-b border-[#D4AF37]/15">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex h-[72px] items-center justify-between gap-3">
+          <!-- Logo -->
+          <a href="#top" class="flex items-center gap-3 shrink-0" aria-label="Platform 06 — на главную">
+            <span class="grid h-11 w-11 place-items-center rounded-full border-2 border-[#D4AF37] bg-[#12100E] shadow-[0_0_0_3px_#12100E,0_0_0_4px_rgba(212,175,55,.35)]">
+              <span class="font-display text-lg font-bold leading-none text-[#D4AF37]">06</span>
+            </span>
+            <span class="flex flex-col leading-none">
+              <span class="font-display text-[21px] sm:text-2xl font-bold tracking-[0.16em] text-[#F4EFE6]">PLATFORM <span class="text-[#D4AF37]">06</span></span>
+              <span class="mt-1 text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#F4EFE6]/55">Тематическое кафе · Магас</span>
+            </span>
+          </a>
+
+          <!-- Desktop nav -->
+          <nav class="hidden lg:flex items-center gap-9 text-sm font-medium" aria-label="Основная навигация">
+            <a href="#menu" data-nav class="nav-link">Меню</a>
+            <a href="#atmosphere" data-nav class="nav-link">Атмосфера</a>
+            <a href="#events" data-nav class="nav-link">Праздники</a>
+            <a href="#contacts" data-nav class="nav-link">Контакты</a>
+          </nav>
+
+          <div class="flex items-center gap-2 sm:gap-3">
+            <a href="https://wa.me/79099340006" data-wa="book" target="_blank" rel="noopener" class="btn btn-gold btn-sm hidden sm:inline-flex items-center justify-center gap-2">
+              <svg class="h-4 w-4"><use href="#icon-wa"></use></svg>
+              Забронировать столик
+            </a>
+            <a href="https://wa.me/79099340006" data-wa="book" target="_blank" rel="noopener" class="btn btn-gold sm:hidden inline-flex h-10 w-10 items-center justify-center" aria-label="Забронировать столик в WhatsApp">
+              <svg class="h-5 w-5"><use href="#icon-wa"></use></svg>
+            </a>
+            <button id="burger" type="button" class="lg:hidden grid h-10 w-10 place-items-center rounded-full border border-[#F4EFE6]/15 text-[#F4EFE6] hover:border-[#D4AF37] hover:text-[#D4AF37] transition-colors" aria-label="Открыть меню навигации" aria-expanded="false" aria-controls="mobileNav">
+              <span id="burgerOpen"><i data-lucide="menu" class="h-5 w-5"></i></span>
+              <span id="burgerClose" class="hidden"><i data-lucide="x" class="h-5 w-5"></i></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile nav -->
+    <div id="mobileNav" class="hidden lg:hidden glass border-b border-[#D4AF37]/15">
+      <nav class="mx-auto max-w-7xl px-4 sm:px-6 py-4 flex flex-col gap-1" aria-label="Мобильная навигация">
+        <a href="#menu" class="flex items-center justify-between rounded-xl px-3 py-3 text-base font-medium text-[#F4EFE6]/85 hover:bg-white/5 hover:text-[#D4AF37]">Меню <i data-lucide="chevron-right" class="h-4 w-4 opacity-50"></i></a>
+        <a href="#atmosphere" class="flex items-center justify-between rounded-xl px-3 py-3 text-base font-medium text-[#F4EFE6]/85 hover:bg-white/5 hover:text-[#D4AF37]">Атмосфера <i data-lucide="chevron-right" class="h-4 w-4 opacity-50"></i></a>
+        <a href="#events" class="flex items-center justify-between rounded-xl px-3 py-3 text-base font-medium text-[#F4EFE6]/85 hover:bg-white/5 hover:text-[#D4AF37]">Праздники <i data-lucide="chevron-right" class="h-4 w-4 opacity-50"></i></a>
+        <a href="#contacts" class="flex items-center justify-between rounded-xl px-3 py-3 text-base font-medium text-[#F4EFE6]/85 hover:bg-white/5 hover:text-[#D4AF37]">Контакты <i data-lucide="chevron-right" class="h-4 w-4 opacity-50"></i></a>
+        <a href="https://wa.me/79099340006" data-wa="book" target="_blank" rel="noopener" class="btn btn-gold mt-3 inline-flex items-center justify-center gap-2 py-3.5 text-sm">
+          <svg class="h-4 w-4"><use href="#icon-wa"></use></svg>
+          Забронировать столик
+        </a>
+        <p class="mt-3 px-3 text-xs text-[#F4EFE6]/50">Ежедневно с 11:00 · г. Магас, ул. Заурбека Борова, 3</p>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section id="top" class="relative min-h-svh flex items-center overflow-hidden">
+      <img src="https://images.pexels.com/photos/38228797/pexels-photo-38228797.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1000&w=1800" alt="" class="absolute inset-0 h-full w-full object-cover" fetchpriority="high" />
+      <div class="hero-overlay absolute inset-0"></div>
+      <div class="hero-glow absolute inset-0"></div>
+
+      <span class="sparkle" style="top:18%;left:8%;animation-delay:.2s"></span>
+      <span class="sparkle" style="top:32%;left:22%;animation-delay:1.1s"></span>
+      <span class="sparkle" style="top:70%;left:14%;animation-delay:2s"></span>
+      <span class="sparkle" style="top:24%;left:68%;animation-delay:.7s"></span>
+      <span class="sparkle" style="top:62%;left:86%;animation-delay:1.6s"></span>
+      <span class="sparkle" style="top:80%;left:58%;animation-delay:2.6s"></span>
+
+      <div class="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 pt-32 pb-24 lg:pt-40 lg:pb-28">
+        <div class="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
+          <div class="max-w-2xl">
+            <span class="eyebrow inline-block">Платформа 9¾ · Магас</span>
+            <h1 class="font-display mt-5 text-[2.9rem] leading-[1.02] sm:text-6xl lg:text-7xl xl:text-[5.6rem] font-semibold text-[#F4EFE6]">
+              Место, где <em class="italic text-[#D4AF37]">оживает магия</em>
+            </h1>
+            <p class="mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-[#F4EFE6]/80">
+              Магия вкуса на ул. Заурбека Борова, 3 — тематическое кафе для встреч, праздников и уютных вечеров в Магасе
+            </p>
+
+            <div class="mt-9 flex flex-col sm:flex-row gap-3 sm:gap-4">
+              <a href="#menu" class="btn btn-gold btn-lg inline-flex items-center justify-center gap-2">
+                <i data-lucide="utensils-crossed" class="h-5 w-5"></i>
+                Открыть меню
+              </a>
+              <a href="https://wa.me/79099340006" data-wa="book" target="_blank" rel="noopener" class="btn btn-outline btn-lg inline-flex items-center justify-center gap-2">
+                <svg class="h-5 w-5"><use href="#icon-wa"></use></svg>
+                Забронировать стол в WhatsApp
+              </a>
+            </div>
+
+            <div class="mt-10 flex flex-wrap gap-x-7 gap-y-3 text-sm text-[#F4EFE6]/70">
+              <span class="inline-flex items-center gap-2"><i data-lucide="clock" class="h-4 w-4 text-[#D4AF37]"></i> Ежедневно с 11:00</span>
+              <span class="inline-flex items-center gap-2"><i data-lucide="map-pin" class="h-4 w-4 text-[#D4AF37]"></i> ул. Заурбека Борова, 3 · цокольный этаж</span>
+              <a href="tel:+79099340006" class="inline-flex items-center gap-2 hover:text-[#D4AF37] transition-colors"><i data-lucide="phone" class="h-4 w-4 text-[#D4AF37]"></i> +7 (909) 934-00-06</a>
+            </div>
+          </div>
+
+          <!-- Platform sign -->
+          <div class="hidden lg:flex items-center justify-center relative py-6">
+            <div class="sign-ring"></div>
+            <div class="sign" aria-hidden="true">
+              <span class="sign-top">Platform</span>
+              <span class="sign-num font-display">06</span>
+              <span class="sign-bottom">Магас · 9¾</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#menu" class="absolute bottom-6 left-1/2 -translate-x-1/2 hidden sm:flex flex-col items-center gap-2 text-[11px] uppercase tracking-[0.25em] text-[#F4EFE6]/50 hover:text-[#D4AF37] transition-colors" aria-label="Прокрутить к меню">
+        Листайте
+        <i data-lucide="chevron-down" class="h-4 w-4 animate-bounce"></i>
+      </a>
+    </section>
+
+    <!-- ================= FEATURE STRIP ================= -->
+    <div class="bg-[#6B1D1D] border-y border-[#D4AF37]/30">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-8">
+        <div class="flex items-center gap-3">
+          <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[#D4AF37]/50 text-[#D4AF37]"><i data-lucide="landmark" class="h-5 w-5"></i></span>
+          <p class="text-sm font-medium leading-snug text-[#F4EFE6]">Кирпичные своды и фотозоны</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[#D4AF37]/50 text-[#D4AF37]"><i data-lucide="users" class="h-5 w-5"></i></span>
+          <p class="text-sm font-medium leading-snug text-[#F4EFE6]">Уютные столики для компаний</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[#D4AF37]/50 text-[#D4AF37]"><i data-lucide="coffee" class="h-5 w-5"></i></span>
+          <p class="text-sm font-medium leading-snug text-[#F4EFE6]">Авторские напитки и блюда</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[#D4AF37]/50 text-[#D4AF37]"><i data-lucide="truck" class="h-5 w-5"></i></span>
+          <p class="text-sm font-medium leading-snug text-[#F4EFE6]">Бронь столиков и доставка</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= MENU ================= -->
+    <section id="menu" class="bg-[#F4EFE6] text-[#12100E] py-20 lg:py-28">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+          <span class="eyebrow eyebrow--brick inline-block">Меню</span>
+          <h2 class="font-display mt-4 text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.05]">Авторские напитки <br class="hidden sm:block" />и блюда</h2>
+          <p class="mt-5 text-base sm:text-lg text-[#12100E]/65 leading-relaxed">
+            Сливочные напитки, пряные рафы, фирменные бургеры и десерты. Соберите предзаказ прямо на сайте — мы подготовим его к вашему приходу или привезём.
+          </p>
+        </div>
+
+        <div id="menuTabs" class="mt-10 flex flex-wrap justify-center gap-2 sm:gap-3" role="tablist" aria-label="Категории меню"></div>
+
+        <div id="menuGrid" class="mt-10 grid gap-5 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" aria-live="polite"></div>
+
+        <div class="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4 rounded-3xl border border-[#12100E]/10 bg-white/60 px-6 py-5 text-center sm:text-left">
+          <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#12100E] text-[#D4AF37]"><i data-lucide="sparkles" class="h-5 w-5"></i></span>
+          <p class="text-sm sm:text-[15px] text-[#12100E]/75 leading-relaxed">
+            Нажмите «+ В заказ», затем откройте корзину внизу экрана — заказ отправится готовым сообщением в WhatsApp
+            <a href="tel:+79099340006" class="font-semibold text-[#6B1D1D] hover:underline whitespace-nowrap">+7 (909) 934-00-06</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ATMOSPHERE ================= -->
+    <section id="atmosphere" class="brick-pattern py-20 lg:py-28 border-t border-[#D4AF37]/10">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+          <div class="max-w-2xl">
+            <span class="eyebrow inline-block">Атмосфера</span>
+            <h2 class="font-display mt-4 text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.05] text-[#F4EFE6]">Атмосфера и проведение праздников</h2>
+          </div>
+          <p class="max-w-md text-base text-[#F4EFE6]/65 leading-relaxed">
+            Кафе на цокольном этаже под кирпичными сводами — как настоящая платформа, с которой начинается путешествие в волшебный мир.
+          </p>
+        </div>
+
+        <div class="mt-12 grid gap-6 md:grid-cols-3">
+          <!-- Card 1 -->
+          <article class="group overflow-hidden rounded-3xl border border-[#D4AF37]/15 bg-[#1A1613]">
+            <div class="relative aspect-[4/3] overflow-hidden">
+              <img src="https://images.pexels.com/photos/7912830/pexels-photo-7912830.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" alt="Интерьер с кирпичными стенами и тёплым светом" loading="lazy" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <div class="card-fade absolute inset-0"></div>
+              <span class="absolute left-5 top-5 grid h-11 w-11 place-items-center rounded-full border border-[#D4AF37]/50 bg-[#12100E]/70 text-[#D4AF37] backdrop-blur"><i data-lucide="camera" class="h-5 w-5"></i></span>
+            </div>
+            <div class="p-6 lg:p-7">
+              <h3 class="font-display text-2xl lg:text-[1.75rem] font-semibold text-[#F4EFE6] leading-tight">Тематический интерьер с фотозонами</h3>
+              <p class="mt-3 text-sm lg:text-[15px] leading-relaxed text-[#F4EFE6]/65">
+                Кирпичные своды, тёплый свет и детали, вдохновлённые вселенной Гарри Поттера. Каждый уголок кафе — готовая фотозона для ваших историй.
+              </p>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="group overflow-hidden rounded-3xl border border-[#D4AF37]/15 bg-[#1A1613]">
+            <div class="relative aspect-[4/3] overflow-hidden">
+              <img src="https://images.pexels.com/photos/9543873/pexels-photo-9543873.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" alt="Друзья отмечают день рождения за столом в кафе" loading="lazy" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <div class="card-fade absolute inset-0"></div>
+              <span class="absolute left-5 top-5 grid h-11 w-11 place-items-center rounded-full border border-[#D4AF37]/50 bg-[#12100E]/70 text-[#D4AF37] backdrop-blur"><i data-lucide="cake" class="h-5 w-5"></i></span>
+            </div>
+            <div class="p-6 lg:p-7">
+              <h3 class="font-display text-2xl lg:text-[1.75rem] font-semibold text-[#F4EFE6] leading-tight">Дни рождения и встречи компаний</h3>
+              <p class="mt-3 text-sm lg:text-[15px] leading-relaxed text-[#F4EFE6]/65">
+                Уютные столики для больших компаний, праздничная атмосфера и внимательная команда. Отмечайте дни рождения, детские праздники и встречи друзей.
+              </p>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="group overflow-hidden rounded-3xl border border-[#D4AF37]/15 bg-[#1A1613]">
+            <div class="relative aspect-[4/3] overflow-hidden">
+              <img src="https://images.pexels.com/photos/36430088/pexels-photo-36430088.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" alt="Шеф-повар оформляет блюдо" loading="lazy" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <div class="card-fade absolute inset-0"></div>
+              <span class="absolute left-5 top-5 grid h-11 w-11 place-items-center rounded-full border border-[#D4AF37]/50 bg-[#12100E]/70 text-[#D4AF37] backdrop-blur"><i data-lucide="chef-hat" class="h-5 w-5"></i></span>
+            </div>
+            <div class="p-6 lg:p-7">
+              <h3 class="font-display text-2xl lg:text-[1.75rem] font-semibold text-[#F4EFE6] leading-tight">Авторская кухня и напитки</h3>
+              <p class="mt-3 text-sm lg:text-[15px] leading-relaxed text-[#F4EFE6]/65">
+                Сливочный напиток «Платформа 06», пряные рафы, фирменные бургеры и десерты — меню, которое хочется пробовать снова и снова.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= EVENTS / HOLIDAYS ================= -->
+    <section id="events" class="relative overflow-hidden">
+      <img src="https://images.pexels.com/photos/34158692/pexels-photo-34158692.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=800&w=1600" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" />
+      <div class="events-overlay absolute inset-0"></div>
+
+      <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
+        <div class="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+          <div>
+            <span class="eyebrow inline-block">Праздники</span>
+            <h2 class="font-display mt-4 text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.05] text-[#F4EFE6]">Праздники на Платформе 06</h2>
+            <p class="mt-5 max-w-xl text-base sm:text-lg leading-relaxed text-[#F4EFE6]/80">
+              Планируете день рождения, детский праздник или встречу компании? Забронируйте столики под кирпичными сводами — поможем с оформлением и подберём меню под ваш повод.
+            </p>
+            <ul class="mt-7 space-y-3 text-[#F4EFE6]/85">
+              <li class="flex items-start gap-3"><span class="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#D4AF37] text-[#12100E]"><i data-lucide="check" class="h-3.5 w-3.5"></i></span> Уютные столики для больших компаний</li>
+              <li class="flex items-start gap-3"><span class="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#D4AF37] text-[#12100E]"><i data-lucide="check" class="h-3.5 w-3.5"></i></span> Тематический интерьер и фотозоны для праздничных кадров</li>
+              <li class="flex items-start gap-3"><span class="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#D4AF37] text-[#12100E]"><i data-lucide="check" class="h-3.5 w-3.5"></i></span> Авторские напитки, блюда и десерты под ваш повод</li>
+            </ul>
+          </div>
+
+          <div class="rounded-3xl border border-[#D4AF37]/30 bg-[#12100E]/70 p-7 sm:p-9 backdrop-blur">
+            <div class="flex items-center gap-3">
+              <span class="grid h-12 w-12 place-items-center rounded-full bg-[#D4AF37]/15 text-[#D4AF37]"><i data-lucide="party-popper" class="h-6 w-6"></i></span>
+              <p class="font-display text-3xl font-semibold text-[#F4EFE6] leading-none">Забронировать столик</p>
+            </div>
+            <p class="mt-4 text-sm leading-relaxed text-[#F4EFE6]/65">
+              Напишите нам в WhatsApp или позвоните — подтвердим дату, время и количество гостей, обсудим пожелания к празднику.
+            </p>
+            <a href="https://wa.me/79099340006" data-wa="event" target="_blank" rel="noopener" class="btn btn-gold mt-6 inline-flex w-full items-center justify-center gap-2 py-3.5 text-[15px]">
+              <svg class="h-5 w-5"><use href="#icon-wa"></use></svg>
+              Обсудить праздник в WhatsApp
+            </a>
+            <a href="tel:+79099340006" class="btn btn-outline mt-3 inline-flex w-full items-center justify-center gap-2 py-3.5 text-[15px]">
+              <i data-lucide="phone" class="h-5 w-5"></i>
+              +7 (909) 934-00-06
+            </a>
+            <p class="mt-5 flex items-start gap-2 text-xs leading-relaxed text-[#F4EFE6]/50">
+              <i data-lucide="clock" class="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#D4AF37]"></i>
+              Ежедневно с 11:00 · г. Магас, ул. Заурбека Борова, 3 (цокольный этаж)
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACTS ================= -->
+    <section id="contacts" class="bg-[#12100E] py-20 lg:py-28">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid items-stretch gap-12 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <span class="eyebrow inline-block">Контакты</span>
+            <h2 class="font-display mt-4 text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.05] text-[#F4EFE6]">Ждём вас на платформе</h2>
+            <p class="mt-5 max-w-lg text-base sm:text-lg leading-relaxed text-[#F4EFE6]/70">
+              Спускайтесь на цокольный этаж — волшебство ближе, чем кажется. Бронируйте столик заранее, особенно на вечер и выходные.
+            </p>
+
+            <ul class="mt-10 space-y-6">
+              <li class="flex items-start gap-4">
+                <span class="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-[#D4AF37]/40 bg-[#D4AF37]/10 text-[#D4AF37]"><i data-lucide="map-pin" class="h-5 w-5"></i></span>
+                <div>
+                  <p class="text-[11px] uppercase tracking-[0.2em] text-[#F4EFE6]/50">Адрес</p>
+                  <p class="mt-1 text-lg font-medium text-[#F4EFE6]">г. Магас, ул. Заурбека Борова, 3 (цокольный этаж)</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-4">
+                <span class="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-[#D4AF37]/40 bg-[#D4AF37]/10 text-[#D4AF37]"><i data-lucide="clock" class="h-5 w-5"></i></span>
+                <div>
+                  <p class="text-[11px] uppercase tracking-[0.2em] text-[#F4EFE6]/50">Режим работы</p>
+                  <p class="mt-1 text-lg font-medium text-[#F4EFE6]">Ежедневно с 11:00</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-4">
+                <span class="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-[#D4AF37]/40 bg-[#D4AF37]/10 text-[#D4AF37]"><i data-lucide="phone" class="h-5 w-5"></i></span>
+                <div>
+                  <p class="text-[11px] uppercase tracking-[0.2em] text-[#F4EFE6]/50">Телефон и WhatsApp · бронь столиков и доставка</p>
+                  <a href="tel:+79099340006" class="mt-1 inline-block font-display text-3xl font-semibold text-[#D4AF37] hover:text-[#F4EFE6] transition-colors">+7 (909) 934-00-06</a>
+                </div>
+              </li>
+            </ul>
+
+            <div class="mt-10 flex flex-col sm:flex-row gap-3">
+              <a href="https://2gis.ru/magas/search/Platform06" target="_blank" rel="noopener" class="btn btn-gold btn-lg inline-flex items-center justify-center gap-2">
+                <i data-lucide="navigation" class="h-5 w-5"></i>
+                Открыть в 2ГИС
+              </a>
+              <a href="https://wa.me/79099340006" data-wa="book" target="_blank" rel="noopener" class="btn btn-outline btn-lg inline-flex items-center justify-center gap-2">
+                <svg class="h-5 w-5"><use href="#icon-wa"></use></svg>
+                Написать в WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <div class="relative min-h-[440px] overflow-hidden rounded-3xl border border-[#D4AF37]/20">
+            <img src="https://images.pexels.com/photos/40966294/pexels-photo-40966294.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=900&w=1200" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" />
+            <div class="contacts-overlay absolute inset-0"></div>
+            <div class="relative flex h-full min-h-[440px] flex-col justify-end p-8 sm:p-10">
+              <span class="mb-5 inline-flex w-fit items-center gap-2 rounded-full border border-[#D4AF37]/40 bg-[#12100E]/60 px-3 py-1.5 text-[11px] uppercase tracking-[0.2em] text-[#D4AF37] backdrop-blur">
+                <i data-lucide="train-front" class="h-3.5 w-3.5"></i> Как нас найти
+              </span>
+              <p class="font-display text-3xl sm:text-4xl font-semibold text-[#F4EFE6] leading-tight">Вход на платформу — на цокольном этаже</p>
+              <ol class="mt-5 space-y-3 text-sm sm:text-[15px] text-[#F4EFE6]/75">
+                <li class="flex gap-3"><span class="font-display text-xl font-bold leading-none text-[#D4AF37]">1</span> Ориентир — ул. Заурбека Борова, 3 в Магасе.</li>
+                <li class="flex gap-3"><span class="font-display text-xl font-bold leading-none text-[#D4AF37]">2</span> Спуститесь на цокольный этаж — там и начинается магия.</li>
+                <li class="flex gap-3"><span class="font-display text-xl font-bold leading-none text-[#D4AF37]">3</span> Не нашли? Позвоните <a href="tel:+79099340006" class="text-[#D4AF37] hover:underline">+7 (909) 934-00-06</a> — подскажем дорогу.</li>
+              </ol>
+              <a href="https://2gis.ru/magas/search/Platform06" target="_blank" rel="noopener" class="mt-7 inline-flex w-fit items-center gap-2 font-semibold text-[#D4AF37] hover:text-[#F4EFE6] transition-colors">
+                Построить маршрут в 2ГИС <i data-lucide="arrow-right" class="h-4 w-4"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="bg-[#12100E] border-t border-[#D4AF37]/15">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 pb-28 sm:pb-12">
+      <div class="grid gap-10 md:grid-cols-3">
+        <div>
+          <a href="#top" class="flex items-center gap-3" aria-label="Platform 06 — наверх">
+            <span class="grid h-11 w-11 place-items-center rounded-full border-2 border-[#D4AF37] bg-[#12100E]"><span class="font-display text-lg font-bold leading-none text-[#D4AF37]">06</span></span>
+            <span class="flex flex-col leading-none">
+              <span class="font-display text-2xl font-bold tracking-[0.16em] text-[#F4EFE6]">PLATFORM <span class="text-[#D4AF37]">06</span></span>
+              <span class="mt-1 text-[11px] uppercase tracking-[0.2em] text-[#F4EFE6]/55">Тематическое кафе · Магас</span>
+            </span>
+          </a>
+          <p class="mt-5 max-w-xs text-sm leading-relaxed text-[#F4EFE6]/60">
+            Атмосферное кафе по мотивам «Платформы 9¾»: кирпичные своды, уютные столики для компаний и праздников, авторские напитки и блюда.
+          </p>
+        </div>
+
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.2em] text-[#D4AF37]">Навигация</p>
+          <ul class="mt-4 space-y-2.5 text-sm text-[#F4EFE6]/75">
+            <li><a href="#menu" class="hover:text-[#D4AF37] transition-colors">Меню</a></li>
+            <li><a href="#atmosphere" class="hover:text-[#D4AF37] transition-colors">Атмосфера</a></li>
+            <li><a href="#events" class="hover:text-[#D4AF37] transition-colors">Праздники</a></li>
+            <li><a href="#contacts" class="hover:text-[#D4AF37] transition-colors">Контакты</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.2em] text-[#D4AF37]">Контакты</p>
+          <ul class="mt-4 space-y-3 text-sm text-[#F4EFE6]/75">
+            <li class="flex items-start gap-2.5"><i data-lucide="map-pin" class="mt-0.5 h-4 w-4 shrink-0 text-[#D4AF37]"></i> г. Магас, ул. Заурбека Борова, 3 (цокольный этаж)</li>
+            <li class="flex items-start gap-2.5"><i data-lucide="clock" class="mt-0.5 h-4 w-4 shrink-0 text-[#D4AF37]"></i> Ежедневно с 11:00</li>
+            <li class="flex items-start gap-2.5"><i data-lucide="phone" class="mt-0.5 h-4 w-4 shrink-0 text-[#D4AF37]"></i> <a href="tel:+79099340006" class="hover:text-[#D4AF37] transition-colors">+7 (909) 934-00-06</a></li>
+            <li class="flex items-start gap-2.5"><svg class="mt-0.5 h-4 w-4 shrink-0 text-[#D4AF37]"><use href="#icon-wa"></use></svg> <a href="https://wa.me/79099340006" data-wa="book" target="_blank" rel="noopener" class="hover:text-[#D4AF37] transition-colors">Написать в WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-12 flex flex-col gap-3 border-t border-[#F4EFE6]/10 pt-6 text-xs text-[#F4EFE6]/45 sm:flex-row sm:items-center sm:justify-between">
+        <p>© <span id="year">2026</span> Кафе Platform06 · г. Магас</p>
+        <p>Тематическое кафе по мотивам вселенной Гарри Поттера. Не является официальной продукцией правообладателей.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= FLOATING CART BUTTON ================= -->
+  <button id="cartFab" type="button" aria-label="Открыть корзину предзаказа" class="fixed bottom-5 left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:right-6 sm:bottom-6 z-40 inline-flex items-center gap-3 rounded-full bg-[#D4AF37] pl-3 pr-5 py-2.5 text-[#12100E] shadow-[0_18px_40px_-12px_rgba(212,175,55,.75)] ring-1 ring-[#12100E]/10 transition-[filter,transform] hover:brightness-105 active:scale-[.98]">
+    <span class="relative grid h-10 w-10 place-items-center rounded-full bg-[#12100E] text-[#D4AF37]">
+      <i data-lucide="shopping-bag" class="h-[18px] w-[18px]"></i>
+      <span id="fabCount" class="absolute -right-1.5 -top-1.5 grid h-5 min-w-[20px] place-items-center rounded-full border-2 border-[#D4AF37] bg-[#6B1D1D] px-1 text-[11px] font-bold leading-none text-[#F4EFE6]" style="display:none">0</span>
+    </span>
+    <span class="flex flex-col items-start leading-none text-left">
+      <span id="fabLabel" class="text-[10px] font-semibold uppercase tracking-[0.18em] opacity-70">Корзина</span>
+      <span id="fabTotal" class="font-display mt-0.5 text-xl font-bold">0 ₽</span>
+    </span>
+    <i data-lucide="chevron-up" class="h-4 w-4 opacity-60"></i>
+  </button>
+
+  <!-- ================= CART MODAL ================= -->
+  <div id="cartModal" class="fixed inset-0 z-[70] hidden" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="modal-backdrop absolute inset-0 bg-[#12100E]/75 backdrop-blur-sm" data-close-modal></div>
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 sm:inset-0 sm:flex sm:items-center sm:justify-center sm:p-6">
+      <div class="modal-panel pointer-events-auto flex max-h-[92svh] w-full flex-col overflow-hidden rounded-t-3xl bg-[#F4EFE6] text-[#12100E] shadow-2xl sm:max-h-[88vh] sm:max-w-xl sm:rounded-3xl">
+        <div class="flex items-center justify-between gap-4 border-b border-[#12100E]/10 px-5 py-4 sm:px-6">
+          <div>
+            <h3 id="cartTitle" class="font-display text-2xl font-bold leading-none">Ваш предзаказ</h3>
+            <p id="cartSubtitle" class="mt-1.5 text-xs text-[#12100E]/60">Добавьте позиции из меню</p>
+          </div>
+          <button id="closeModalBtn" type="button" class="icon-btn text-[#12100E]" data-close-modal aria-label="Закрыть корзину"><i data-lucide="x"></i></button>
+        </div>
+
+        <div class="flex-1 overflow-y-auto overscroll-contain px-5 py-4 sm:px-6">
+          <div id="cartItems" class="space-y-3"></div>
+
+          <div id="orderForm" class="mt-6 space-y-5 hidden">
+            <div>
+              <span class="form-label">Формат заказа</span>
+              <div id="orderTypeSwitch" class="grid grid-cols-2 gap-1 rounded-2xl bg-[#12100E]/5 p-1">
+                <button type="button" data-type="hall" class="type-btn is-active" aria-pressed="true"><i data-lucide="armchair"></i> В зале</button>
+                <button type="button" data-type="delivery" class="type-btn" aria-pressed="false"><i data-lucide="truck"></i> На доставку</button>
+              </div>
+            </div>
+
+            <div id="addressField" class="hidden">
+              <label for="orderAddress" class="form-label">Адрес доставки</label>
+              <input id="orderAddress" type="text" class="form-input" placeholder="Улица, дом, подъезд, квартира" autocomplete="street-address" />
+            </div>
+
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label for="orderTime" class="form-label">Время</label>
+                <input id="orderTime" type="time" class="form-input" min="11:00" />
+                <p class="mt-1.5 text-[11px] text-[#12100E]/50">Работаем ежедневно с 11:00</p>
+              </div>
+              <div>
+                <label for="orderName" class="form-label">Ваше имя</label>
+                <input id="orderName" type="text" class="form-input" placeholder="Как к вам обращаться" autocomplete="name" />
+              </div>
+            </div>
+
+            <div>
+              <label for="orderComment" class="form-label">Комментарий</label>
+              <textarea id="orderComment" rows="2" class="form-input resize-none" placeholder="Количество гостей, пожелания к заказу…"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div id="cartFooter" class="hidden border-t border-[#12100E]/10 bg-white/70 px-5 py-4 sm:px-6">
+          <div class="flex items-center justify-between">
+            <span class="text-sm text-[#12100E]/60">Итого</span>
+            <span id="cartTotal" class="font-display text-3xl font-bold leading-none">0 ₽</span>
+          </div>
+          <a id="sendOrder" href="https://wa.me/79099340006" target="_blank" rel="noopener" class="btn btn-gold mt-3 inline-flex w-full items-center justify-center gap-2 py-3.5 text-[15px]">
+            <svg class="h-5 w-5"><use href="#icon-wa"></use></svg>
+            Отправить заказ в WhatsApp
+          </a>
+          <button id="clearCart" type="button" class="mt-2 w-full py-2 text-xs text-[#12100E]/50 hover:text-[#6B1D1D] transition-colors">Очистить корзину</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= TOAST ================= -->
+  <div id="toast" class="pointer-events-none fixed bottom-24 left-1/2 z-[80] max-w-[calc(100vw-2rem)] rounded-full border border-[#D4AF37]/40 bg-[#12100E] px-5 py-3 text-sm text-[#F4EFE6] shadow-2xl" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------- Константы и данные ---------- */
+      const WA_BASE = 'https://wa.me/79099340006';
+      const BOOK_TEXT = 'Здравствуйте! Хочу забронировать столик в кафе Platform06 (г. Магас, ул. Заурбека Борова, 3). Подскажите, пожалуйста, свободное время.';
+      const EVENT_TEXT = 'Здравствуйте! Хочу обсудить проведение праздника в кафе Platform06 (г. Магас, ул. Заурбека Борова, 3).';
+      const STORAGE_KEY = 'platform06_cart_v1';
+      const MAX_QTY = 20;
+
+      const CATEGORY_LABELS = { drinks: 'Авторские напитки', hot: 'Горячее и закуски', desserts: 'Десерты' };
+      const TABS = [
+        { id: 'all', label: 'Все позиции' },
+        { id: 'drinks', label: 'Авторские напитки' },
+        { id: 'hot', label: 'Горячее и закуски' },
+        { id: 'desserts', label: 'Десерты' }
+      ];
+
+      const MENU = [
+        { id: 'butterbeer', cat: 'drinks', name: 'Сливочный напиток «Платформа 06»', desc: 'Безалкогольный карамельный напиток с воздушной сливочной шапкой — наша версия легендарного сливочного пива.', price: 290, tag: 'Хит', img: 'https://images.pexels.com/photos/22608818/pexels-photo-22608818.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200' },
+        { id: 'raf', cat: 'drinks', name: 'Пряный раф «Хогсмид»', desc: 'Нежный раф на сливках с корицей, кардамоном и ноткой апельсиновой цедры.', price: 260, img: 'https://images.pexels.com/photos/1424450/pexels-photo-1424450.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200' },
+        { id: 'cappuccino', cat: 'drinks', name: 'Капучино классический', desc: 'Двойной эспрессо на свежеобжаренном зерне и бархатная молочная пена.', price: 200, img: 'https://images.pexels.com/photos/459489/pexels-photo-459489.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200' },
+        { id: 'burger', cat: 'hot', name: 'Фирменный бургер «Экспресс»', desc: 'Сочная говяжья котлета, сыр чеддер, карамелизированный лук и фирменный соус на булочке бриошь.', price: 450, tag: 'Хит', img: 'https://images.pexels.com/photos/11022623/pexels-photo-11022623.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200' },
+        { id: 'pasta', cat: 'hot', name: 'Паста с курицей и грибами в сливочном соусе', desc: 'Феттучине, нежное куриное филе, шампиньоны и пармезан в сливочном соусе.', price: 420, img: 'https://images.pexels.com/photos/17636472/pexels-photo-17636472.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200' },
+        { id: 'pizza', cat: 'hot', name: 'Пицца «Четыре факультета»', desc: 'Четыре вкуса на одной пицце: моцарелла, курица, грибы и томаты с базиликом — выбирайте свой факультет.', price: 590, img: 'https://images.pexels.com/photos/12932955/pexels-photo-12932955.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200' },
+        { id: 'fondant', cat: 'desserts', name: 'Шоколадный фондан с мороженым', desc: 'Тёплый шоколадный кекс с жидкой сердцевиной и шариком ванильного мороженого.', price: 320, tag: 'Хит', img: 'https://images.pexels.com/photos/33674402/pexels-photo-33674402.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200' },
+        { id: 'cheesecake', cat: 'desserts', name: 'Чизкейк карамельный', desc: 'Классический нью-йорк на песочной основе с солёной карамелью.', price: 280, img: 'https://images.pexels.com/photos/14841923/pexels-photo-14841923.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200' }
+      ];
+
+      /* ---------- Утилиты ---------- */
+      const $ = (sel, root) => (root || document).querySelector(sel);
+      const $$ = (sel, root) => Array.prototype.slice.call((root || document).querySelectorAll(sel));
+      const byId = (id) => MENU.find((m) => m.id === id);
+      const fmt = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
+      const plural = (n, one, few, many) => {
+        const m10 = n % 10, m100 = n % 100;
+        if (m10 === 1 && m100 !== 11) return one;
+        if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
+        return many;
+      };
+      const refreshIcons = () => {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          try { window.lucide.createIcons(); } catch (e) { /* noop */ }
+        }
+      };
+
+      /* ---------- Состояние ---------- */
+      let activeTab = 'all';
+      let orderType = 'hall';
+      let mobileNavOpen = false;
+      let toastTimer = null;
+      let lastFocus = null;
+      let cart = loadCart();
+
+      function loadCart() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+          const clean = {};
+          Object.keys(raw || {}).forEach((id) => {
+            const qty = parseInt(raw[id], 10);
+            if (byId(id) && qty > 0) clean[id] = Math.min(qty, MAX_QTY);
+          });
+          return clean;
+        } catch (e) { return {}; }
+      }
+      function saveCart() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cart)); } catch (e) { /* noop */ }
+      }
+      const cartEntries = () => Object.keys(cart).map((id) => Object.assign({}, byId(id), { qty: cart[id] }));
+      const cartCount = () => Object.keys(cart).reduce((s, id) => s + cart[id], 0);
+      const cartTotal = () => cartEntries().reduce((s, e) => s + e.price * e.qty, 0);
+
+      /* ---------- Элементы ---------- */
+      const header = $('#siteHeader');
+      const burger = $('#burger');
+      const burgerOpen = $('#burgerOpen');
+      const burgerClose = $('#burgerClose');
+      const mobileNav = $('#mobileNav');
+      const menuTabs = $('#menuTabs');
+      const menuGrid = $('#menuGrid');
+      const cartFab = $('#cartFab');
+      const fabCount = $('#fabCount');
+      const fabLabel = $('#fabLabel');
+      const fabTotal = $('#fabTotal');
+      const cartModal = $('#cartModal');
+      const cartItems = $('#cartItems');
+      const cartSubtitle = $('#cartSubtitle');
+      const orderForm = $('#orderForm');
+      const cartFooter = $('#cartFooter');
+      const cartTotalEl = $('#cartTotal');
+      const sendOrder = $('#sendOrder');
+      const clearCartBtn = $('#clearCart');
+      const orderTypeSwitch = $('#orderTypeSwitch');
+      const addressField = $('#addressField');
+      const orderAddress = $('#orderAddress');
+      const orderTime = $('#orderTime');
+      const orderName = $('#orderName');
+      const orderComment = $('#orderComment');
+      const toast = $('#toast');
+
+      /* ---------- WhatsApp-ссылки с готовым текстом ---------- */
+      $$('a[data-wa="book"]').forEach((a) => { a.href = WA_BASE + '?text=' + encodeURIComponent(BOOK_TEXT); });
+      $$('a[data-wa="event"]').forEach((a) => { a.href = WA_BASE + '?text=' + encodeURIComponent(EVENT_TEXT); });
+
+      /* ---------- Шапка: скролл, мобильное меню, подсветка разделов ---------- */
+      function setMobileNav(open) {
+        mobileNavOpen = open;
+        mobileNav.classList.toggle('hidden', !open);
+        burgerOpen.classList.toggle('hidden', open);
+        burgerClose.classList.toggle('hidden', !open);
+        burger.setAttribute('aria-expanded', String(open));
+        burger.setAttribute('aria-label', open ? 'Закрыть меню навигации' : 'Открыть меню навигации');
+      }
+      burger.addEventListener('click', () => setMobileNav(!mobileNavOpen));
+      $$('#mobileNav a').forEach((a) => a.addEventListener('click', () => setMobileNav(false)));
+      window.addEventListener('resize', () => { if (window.innerWidth >= 1024 && mobileNavOpen) setMobileNav(false); });
+
+      const spySections = ['menu', 'atmosphere', 'events', 'contacts'].map((id) => document.getElementById(id)).filter(Boolean);
+      const navLinks = $$('a[data-nav]');
+      function onScroll() {
+        header.classList.toggle('scrolled', window.scrollY > 24);
+        const y = window.scrollY + 140;
+        let current = '';
+        spySections.forEach((s) => { if (s.offsetTop <= y) current = s.id; });
+        navLinks.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === '#' + current));
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      /* ---------- Меню: вкладки и карточки ---------- */
+      function renderTabs() {
+        menuTabs.innerHTML = TABS.map((t) =>
+          '<button type="button" role="tab" data-tab="' + t.id + '" aria-selected="' + (t.id === activeTab) + '" class="tab-btn' + (t.id === activeTab ? ' is-active' : '') + '">' + t.label + '</button>'
+        ).join('');
+      }
+
+      function actionHTML(item) {
+        const qty = cart[item.id] || 0;
+        if (!qty) {
+          return '<button type="button" class="add-btn" data-action="add" aria-label="Добавить в заказ: ' + item.name + '"><span class="plus">+</span> В заказ</button>';
+        }
+        return '<div class="stepper" role="group" aria-label="Количество: ' + item.name + '">' +
+          '<button type="button" class="step-btn" data-action="dec" aria-label="Убрать одну порцию"><i data-lucide="minus"></i></button>' +
+          '<span class="step-qty">' + qty + '</span>' +
+          '<button type="button" class="step-btn" data-action="inc" aria-label="Добавить ещё одну порцию"><i data-lucide="plus"></i></button>' +
+          '</div>';
+      }
+
+      function cardHTML(item) {
+        return '<article class="menu-card group flex flex-col overflow-hidden rounded-3xl border border-[#12100E]/10 bg-white shadow-sm" data-card="' + item.id + '">' +
+          '<div class="relative aspect-[4/3] overflow-hidden bg-[#1A1613]">' +
+            '<img src="' + item.img + '" alt="' + item.name + '" loading="lazy" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" onerror="this.style.display=\'none\'" />' +
+            '<span class="absolute left-3 top-3 rounded-full bg-[#12100E]/80 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#D4AF37] backdrop-blur">' + CATEGORY_LABELS[item.cat] + '</span>' +
+            (item.tag ? '<span class="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-[#6B1D1D] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#F4EFE6]"><i data-lucide="flame" class="h-3 w-3"></i>' + item.tag + '</span>' : '') +
+          '</div>' +
+          '<div class="flex flex-1 flex-col p-5">' +
+            '<h3 class="font-display text-[1.45rem] font-semibold leading-tight text-[#12100E]">' + item.name + '</h3>' +
+            '<p class="mt-2 flex-1 text-sm leading-relaxed text-[#12100E]/60">' + item.desc + '</p>' +
+            '<div class="mt-5 flex items-center justify-between gap-3">' +
+              '<span class="font-display text-[1.7rem] font-bold leading-none text-[#12100E]">' + fmt(item.price) + '</span>' +
+              '<div class="card-action">' + actionHTML(item) + '</div>' +
+            '</div>' +
+          '</div>' +
+        '</article>';
+      }
+
+      function renderMenu() {
+        const items = activeTab === 'all' ? MENU : MENU.filter((i) => i.cat === activeTab);
+        menuGrid.innerHTML = items.map(cardHTML).join('');
+        refreshIcons();
+      }
+
+      function updateCardAction(id) {
+        const card = menuGrid.querySelector('[data-card="' + id + '"]');
+        if (!card) return;
+        const slot = card.querySelector('.card-action');
+        if (slot) { slot.innerHTML = actionHTML(byId(id)); refreshIcons(); }
+      }
+
+      menuTabs.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-tab]');
+        if (!btn || btn.dataset.tab === activeTab) return;
+        activeTab = btn.dataset.tab;
+        renderTabs();
+        renderMenu();
+      });
+
+      menuGrid.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-action]');
+        if (!btn) return;
+        const card = btn.closest('[data-card]');
+        if (!card) return;
+        const id = card.dataset.card;
+        const action = btn.dataset.action;
+        if (action === 'add') addToCart(id);
+        else if (action === 'inc') setQty(id, (cart[id] || 0) + 1);
+        else if (action === 'dec') setQty(id, (cart[id] || 0) - 1);
+      });
+
+      /* ---------- Корзина ---------- */
+      function setQty(id, qty) {
+        if (!byId(id)) return;
+        qty = Math.max(0, Math.min(MAX_QTY, qty));
+        if (qty === 0) delete cart[id]; else cart[id] = qty;
+        saveCart();
+        updateCardAction(id);
+        updateFab();
+        if (!cartModal.classList.contains('hidden')) renderCart();
+      }
+
+      function addToCart(id) {
+        const item = byId(id);
+        if (!item) return;
+        setQty(id, (cart[id] || 0) + 1);
+        showToast('Добавлено в заказ: ' + item.name);
+        pulseFab();
+      }
+
+      function updateFab() {
+        const count = cartCount();
+        fabCount.textContent = count;
+        fabCount.style.display = count ? '' : 'none';
+        fabTotal.textContent = fmt(cartTotal());
+        fabLabel.textContent = count ? 'Предзаказ · ' + count + ' ' + plural(count, 'позиция', 'позиции', 'позиций') : 'Корзина';
+        cartFab.setAttribute('aria-label', count ? 'Открыть корзину: ' + count + ' ' + plural(count, 'позиция', 'позиции', 'позиций') + ' на ' + fmt(cartTotal()) : 'Открыть корзину предзаказа');
+      }
+
+      function pulseFab() {
+        cartFab.classList.remove('fab-pulse');
+        void cartFab.offsetWidth;
+        cartFab.classList.add('fab-pulse');
+      }
+
+      function rowHTML(e) {
+        return '<div class="flex flex-wrap items-center gap-3 rounded-2xl border border-[#12100E]/10 bg-white p-3" data-id="' + e.id + '">' +
+          '<img src="' + e.img + '" alt="" class="h-14 w-14 shrink-0 rounded-xl object-cover bg-[#1A1613]" onerror="this.style.visibility=\'hidden\'" />' +
+          '<div class="min-w-0 flex-1 basis-[150px]">' +
+            '<p class="font-display text-lg font-semibold leading-tight line-clamp-2">' + e.name + '</p>' +
+            '<p class="mt-1 text-xs text-[#12100E]/55">' + fmt(e.price) + ' × ' + e.qty + ' = <b class="text-[#12100E]">' + fmt(e.price * e.qty) + '</b></p>' +
+          '</div>' +
+          '<div class="ml-auto flex items-center gap-1.5">' +
+            '<div class="stepper stepper--light" role="group" aria-label="Количество">' +
+              '<button type="button" class="step-btn" data-action="dec" aria-label="Убрать одну порцию"><i data-lucide="minus"></i></button>' +
+              '<span class="step-qty">' + e.qty + '</span>' +
+              '<button type="button" class="step-btn" data-action="inc" aria-label="Добавить ещё одну порцию"><i data-lucide="plus"></i></button>' +
+            '</div>' +
+            '<button type="button" class="icon-btn text-[#12100E]/45 hover:text-[#6B1D1D]" data-action="remove" aria-label="Удалить из заказа"><i data-lucide="trash-2"></i></button>' +
+          '</div>' +
+        '</div>';
+      }
+
+      function emptyHTML() {
+        return '<div class="py-10 text-center">' +
+          '<div class="mx-auto mb-4 grid h-16 w-16 place-items-center rounded-full bg-[#12100E]/5 text-[#12100E]/40"><i data-lucide="shopping-bag" class="h-7 w-7"></i></div>' +
+          '<p class="font-display text-2xl font-semibold">Корзина пока пуста</p>' +
+          '<p class="mx-auto mt-1 max-w-xs text-sm text-[#12100E]/60">Добавьте напитки и блюда из меню — и мы подготовим их к вашему приходу или привезём.</p>' +
+          '<button type="button" class="btn btn-gold btn-sm mt-5 inline-flex items-center justify-center gap-2" data-close-modal data-goto="#menu"><i data-lucide="utensils-crossed" class="h-4 w-4"></i> Перейти к меню</button>' +
+        '</div>';
+      }
+
+      function renderCart() {
+        const entries = cartEntries();
+        const count = cartCount();
+        const empty = entries.length === 0;
+        cartItems.innerHTML = empty ? emptyHTML() : entries.map(rowHTML).join('');
+        orderForm.classList.toggle('hidden', empty);
+        cartFooter.classList.toggle('hidden', empty);
+        cartTotalEl.textContent = fmt(cartTotal());
+        cartSubtitle.textContent = empty
+          ? 'Добавьте позиции из меню'
+          : count + ' ' + plural(count, 'позиция', 'позиции', 'позиций') + ' · отправим готовым сообщением в WhatsApp';
+        updateOrderLink();
+        refreshIcons();
+      }
+
+      function buildMessage() {
+        const entries = cartEntries();
+        const time = orderTime.value.trim();
+        const name = orderName.value.trim();
+        const address = orderAddress.value.trim();
+        const comment = orderComment.value.trim();
+        const lines = [];
+        lines.push('Здравствуйте! Хочу оформить предзаказ в кафе Platform06.');
+        lines.push('');
+        lines.push('🧾 Заказ:');
+        entries.forEach((e, i) => lines.push((i + 1) + '. ' + e.name + ' × ' + e.qty + ' — ' + fmt(e.price * e.qty)));
+        lines.push('');
+        lines.push('💰 Итого: ' + fmt(cartTotal()));
+        lines.push(orderType === 'delivery' ? '🛵 Формат: на доставку' : '🪑 Формат: в зале');
+        if (orderType === 'delivery') lines.push('📍 Адрес доставки: ' + (address || 'уточню в чате'));
+        lines.push('⏰ Время: ' + (time || 'уточню в чате'));
+        if (name) lines.push('👤 Имя: ' + name);
+        if (comment) lines.push('💬 Комментарий: ' + comment);
+        return lines.join('\n');
+      }
+
+      function updateOrderLink() {
+        sendOrder.href = WA_BASE + '?text=' + encodeURIComponent(buildMessage());
+      }
+
+      /* ---------- Модальное окно ---------- */
+      function openModal() {
+        lastFocus = document.activeElement;
+        renderCart();
+        cartModal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        setTimeout(() => { const c = $('#closeModalBtn'); if (c) c.focus(); }, 60);
+      }
+      function closeModal() {
+        cartModal.classList.add('hidden');
+        document.body.style.overflow = '';
+        if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+      }
+
+      cartFab.addEventListener('click', openModal);
+
+      cartModal.addEventListener('click', (e) => {
+        const closer = e.target.closest('[data-close-modal]');
+        if (closer) {
+          const goto = closer.dataset.goto;
+          closeModal();
+          if (goto) {
+            const target = $(goto);
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+          return;
+        }
+        const btn = e.target.closest('[data-action]');
+        if (!btn) return;
+        const row = btn.closest('[data-id]');
+        if (!row) return;
+        const id = row.dataset.id;
+        const action = btn.dataset.action;
+        if (action === 'inc') setQty(id, (cart[id] || 0) + 1);
+        else if (action === 'dec') setQty(id, (cart[id] || 0) - 1);
+        else if (action === 'remove') setQty(id, 0);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        if (!cartModal.classList.contains('hidden')) closeModal();
+        if (mobileNavOpen) setMobileNav(false);
+      });
+
+      orderTypeSwitch.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-type]');
+        if (!b) return;
+        orderType = b.dataset.type;
+        $$('[data-type]', orderTypeSwitch).forEach((x) => {
+          const active = x === b;
+          x.classList.toggle('is-active', active);
+          x.setAttribute('aria-pressed', String(active));
+        });
+        addressField.classList.toggle('hidden', orderType !== 'delivery');
+        if (orderType === 'delivery') setTimeout(() => orderAddress.focus(), 30);
+        updateOrderLink();
+      });
+
+      orderForm.addEventListener('input', updateOrderLink);
+      orderForm.addEventListener('change', updateOrderLink);
+      orderAddress.addEventListener('input', () => orderAddress.classList.remove('is-invalid'));
+
+      sendOrder.addEventListener('click', (e) => {
+        if (!cartCount()) {
+          e.preventDefault();
+          showToast('Корзина пуста — добавьте позиции из меню');
+          return;
+        }
+        if (orderType === 'delivery' && !orderAddress.value.trim()) {
+          e.preventDefault();
+          orderAddress.classList.add('is-invalid');
+          orderAddress.focus();
+          showToast('Укажите адрес доставки');
+          return;
+        }
+        updateOrderLink();
+        showToast('Открываем WhatsApp…');
+      });
+
+      clearCartBtn.addEventListener('click', () => {
+        const ids = Object.keys(cart);
+        cart = {};
+        saveCart();
+        ids.forEach(updateCardAction);
+        updateFab();
+        renderCart();
+        showToast('Корзина очищена');
+      });
+
+      /* ---------- Toast ---------- */
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+      }
+
+      /* ---------- Инициализация ---------- */
+      renderTabs();
+      renderMenu();
+      updateFab();
+      updateOrderLink();
+      const yearEl = $('#year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+      refreshIcons();
+    })();
+  </script>
+</body>
+</html>
+<script>
+  const fixCards = () => {
+    document.querySelectorAll('img').forEach(img => {
+      const box = img.parentElement;
+      if (!box || box.dataset.emblem) return;
+      box.dataset.emblem = '1';
+      img.style.display = 'none';
+      box.style.background = 'radial-gradient(circle at 50% 40%, #3A2318 0%, #140E0B 100%)';
+      box.insertAdjacentHTML('beforeend',
+        '<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;border:1px solid rgba(212,175,55,0.22);margin:10px;border-radius:14px;">' +
+        '<span style="font-family:Georgia,serif;color:#D4AF37;font-size:18px;letter-spacing:4px;">PLATFORM 06</span>' +
+        '<span style="color:rgba(244,239,230,0.55);font-size:10px;letter-spacing:5px;margin-top:6px;">МАГАС · 9¾</span>' +
+        '</div>'
+      );
+    });
+  };
+  fixCards();
+  document.addEventListener('click', () => setTimeout(fixCards, 50));
+</script>
